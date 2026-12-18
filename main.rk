@@ -1,0 +1,20 @@
+#lang racket
+
+(require syntax/modread)
+
+(define file "/home/pmatos/Projects/racket-stylus/examples/add1.rkt")
+
+(read-accept-lang #true)
+(read-accept-reader #true)
+
+(define source-syntax
+  (with-input-from-file file
+    (lambda () (read-syntax file))
+    #:mode 'text))
+
+(define expanded-syntax
+  (expand (check-module-form
+           source-syntax
+           'unused
+           #false)))
+  
